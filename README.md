@@ -1,2 +1,3 @@
-# longeo
-Longeo room dust check
+# Longeo เช็กห้องฟรี
+
+https://cryptokao.github.io/longeo/
