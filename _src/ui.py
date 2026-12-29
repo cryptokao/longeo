@@ -1,10 +1,11 @@
 """โครงหน้าเว็บที่ทุกหน้าใช้ร่วมกัน: หัว เมนู ท้าย"""
-import html, json
+import hashlib, html, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://cryptokao.github.io/longeo/"   # เปลี่ยนที่เดียวเมื่อมีโดเมนของตัวเอง
 AIR = "https://cryptokao.github.io/longeo-air/"
 e = html.escape
+VER = hashlib.md5((ROOT / "s/site.css").read_bytes()).hexdigest()[:8]   # กันมือถือจำหน้าตาเก่า
 ORG = {"@type": "Organization", "name": "Longeo", "url": BASE}
 TK = "document.addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(!a)return;try{if(localStorage.getItem('lg-in')=='1')import('/longeo/acct.js').then(q=>q.track('click',a.dataset.t)).catch(()=>{})}catch{}});"
 def shell(title, desc, path, main, ld, nav="", js="", kind="website"):
@@ -14,7 +15,7 @@ def shell(title, desc, path, main, ld, nav="", js="", kind="website"):
 <html lang="th"><head><meta charset="utf-8"><title>{e(title)}{"" if "Longeo" in title else " | Longeo"}</title>
 <meta name="description" content="{e(desc)}"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071f1d">
 <link rel="canonical" href="{u}"><meta property="og:type" content="{kind}"><meta property="og:url" content="{u}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{BASE}s/img/og.jpg">
-<link rel="stylesheet" href="{r}s/site.css"><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script></head>
+<link rel="stylesheet" href="{r}s/site.css?v={VER}"><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script></head>
 <body><header class="top"><div class="in"><a href="{r}" aria-label="Longeo หน้าแรก"><img src="{r}s/img/logo.webp" alt="Longeo" width="100" height="32"></a><nav aria-label="เมนูหลัก">{m("air", AIR, "เครื่องฟอก")}{m("food", r + "food/", "อาหาร")}{m("vit", r + "double-x/", "วิตามิน")}{m("guide", r + "guide/", "ความรู้")}</nav><a class="btn m" href="{r}join/" data-t="join-top">สมัครสมาชิก</a></div></header>
 <main>{main}</main>
 <footer><div class="in"><nav aria-label="ลิงก์ท้ายหน้า"><a href="{r}check/">เช็กห้องฟรี</a><a href="{AIR}">Atmosphere</a><a href="{r}food/">เช็กโปรตีน</a><a href="{r}bodykey/">BodyKey</a><a href="{r}protein/">โปรตีนพืช</a><a href="{r}double-x/">Double X</a><a href="{r}guide/">บทความ</a><a href="{r}join/">วิธีสมัคร</a><a href="{r}me/">ข้อมูลของฉัน</a><a href="{r}privacy/">ความเป็นส่วนตัว</a></nav>
